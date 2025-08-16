@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Bahasa Jepang - Tema Bunga Sakura</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.0.0/docx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Anda bisa mengganti URL di bawah dengan gambar bunga sakura Anda sendiri */
+      background-image: url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae74?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+    }
+    .bg-sakura-light {
+      background-color: #fdecea; /* Light pink for sakura */
+    }
+    .text-sakura-dark {
+      color: #e4728b; /* Dark pink for sakura text */
+    }
+    .nav-link.active {
+      border-bottom: 2px solid #e4728b;
+      font-weight: bold;
+    }
+    .content-section {
+      background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white background for content */
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .grid-hiragana {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+      gap: 0.75rem;
+    }
+    .hiragana-button {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 0.25rem;
+      text-align: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+    .hiragana-button:hover {
+      background-color: #f8f8f8;
+      transform: translateY(-2px);
+    }
+    .correct {
+      background-color: #4CAF50 !important; /* Green */
+      color: white;
+    }
+    .incorrect {
+      background-color: #F44336 !important; /* Red */
+      color: white;
+    }
+    .quiz-options button {
+      background-color: #e2e8f0;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.25rem;
+      transition: background-color 0.2s ease-in-out;
+    }
+    .quiz-options button:hover:not(:disabled) {
+      background-color: #cbd5e0;
+    }
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border-radius: 0.5rem;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <header class="bg-sakura-light text-sakura-dark p-4 text-center text-3xl font-extrabold shadow-md sticky top-0 z-10">
+    🌸 Belajar Bahasa Jepang Bersama Sakura 🌸
+  </header>
+
+  <div class="container mx-auto p-4">
+    <nav class="bg-white shadow rounded-lg p-4 mb-6 flex flex-wrap justify-center sm:justify-start space-x-2 sm:space-x-4">
+      <ul class="flex flex-wrap gap-2 sm:gap-4">
+        <li><a href="#cover" onclick="showSection('cover')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Beranda</a></li>
+        <li><a href="#hiragana" onclick="showSection('hiragana')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Hiragana</a></li>
+        <li><a href="#katakana" onclick="showSection('katakana')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Katakana</a></li>
+        <li><a href="#kanji" onclick="showSection('kanji')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Kanji</a></li>
+        <li><a href="#kosakata" onclick="showSection('kosakata')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Kosakata</a></li>
+        <li><a href="#tata-bahasa" onclick="showSection('tata-bahasa')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Tata Bahasa</a></li>
+        <li><a href="#budaya" onclick="showSection('budaya')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Budaya</a></li>
+        <li><a href="#kuis" onclick="showSection('kuis')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Kuis</a></li>
+        <li><a href="#kesimpulan" onclick="showSection('kesimpulan')" class="nav-link px-3 py-2 rounded-md hover:bg-gray-100">Kesimpulan</a></li>
+      </ul>
+    </nav>
+
+    <section id="cover" class="content-section">
+      <h1 class="text-4xl font-bold text-sakura-dark mb-4 text-center">Selamat Datang di Pembelajaran Bahasa Jepang Bertema Sakura!</h1>
+      <p class="text-xl text-gray-700 mb-4 text-center">Mari belajar bahasa Jepang dengan suasana musim semi yang indah dan menyenangkan.</p>
+      <p class="text-lg text-gray-700 text-center">Gunakan navigasi di atas untuk menjelajahi berbagai materi pembelajaran yang tersedia. Klik pada setiap huruf atau kata untuk mendengarkan pelafalannya (membutuhkan file audio)!</p>
+    </section>
+
+    <section id="hiragana" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Mengenal Huruf Hiragana</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/icK6kVTegDA" title="Belajar Hiragana" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="text-gray-700 mb-4">Tonton video ini untuk mempelajari dasar-dasar huruf Hiragana. Klik tombol di bawah ini untuk latihan pelafalan:</p>
+      <div class="grid-hiragana">
+        <button onclick="playSound('a')" class="hiragana-button">あ (a)</button>
+        <button onclick="playSound('i')" class="hiragana-button">い (i)</button>
+        <button onclick="playSound('u')" class="hiragana-button">う (u)</button>
+        <button onclick="playSound('e')" class="hiragana-button">え (e)</button>
+        <button onclick="playSound('o')" class="hiragana-button">お (o)</button>
+        <button onclick="playSound('ka')" class="hiragana-button">か (ka)</button>
+        <button onclick="playSound('ki')" class="hiragana-button">き (ki)</button>
+        <button onclick="playSound('ku')" class="hiragana-button">く (ku)</button>
+        <button onclick="playSound('ke')" class="hiragana-button">け (ke)</button>
+        <button onclick="playSound('ko')" class="hiragana-button">こ (ko)</button>
+        <button onclick="playSound('sa')" class="hiragana-button">さ (sa)</button>
+        <button onclick="playSound('shi')" class="hiragana-button">し (shi)</button>
+        <button onclick="playSound('su')" class="hiragana-button">す (su)</button>
+        <button onclick="playSound('se')" class="hiragana-button">せ (se)</button>
+        <button onclick="playSound('so')" class="hiragana-button">そ (so)</button>
+        <button onclick="playSound('ta')" class="hiragana-button">た (ta)</button>
+        <button onclick="playSound('chi')" class="hiragana-button">ち (chi)</button>
+        <button onclick="playSound('tsu')" class="hiragana-button">つ (tsu)</button>
+        <button onclick="playSound('te')" class="hiragana-button">て (te)</button>
+        <button onclick="playSound('to')" class="hiragana-button">と (to)</button>
+      </div>
+      <p class="text-sm text-gray-500 mt-4">Catatan: Pastikan Anda memiliki file audio (.mp3) seperti 'a.mp3', 'i.mp3', dll. di dalam folder 'audio' di direktori yang sama dengan file HTML ini.</p>
+    </section>
+
+    <section id="katakana" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Mengenal Huruf Katakana</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/5lC9rhjrHxU" title="Belajar Katakana" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="text-gray-700 mb-4">Pelajari huruf Katakana, yang digunakan untuk kata-kata serapan asing, melalui video berikut:</p>
+      <div class="grid-hiragana">
+        <button onclick="playSound('a_katakana')" class="hiragana-button">ア (a)</button>
+        <button onclick="playSound('i_katakana')" class="hiragana-button">イ (i)</button>
+        <button onclick="playSound('u_katakana')" class="hiragana-button">ウ (u)</button>
+        <button onclick="playSound('e_katakana')" class="hiragana-button">エ (e)</button>
+        <button onclick="playSound('o_katakana')" class="hiragana-button">オ (o)</button>
+        <button onclick="playSound('ka_katakana')" class="hiragana-button">カ (ka)</button>
+        <button onclick="playSound('ki_katakana')" class="hiragana-button">キ (ki)</button>
+        <button onclick="playSound('ku_katakana')" class="hiragana-button">ク (ku)</button>
+        <button onclick="playSound('ke_katakana')" class="hiragana-button">ケ (ke)</button>
+        <button onclick="playSound('ko_katakana')" class="hiragana-button">コ (ko)</button>
+      </div>
+      <p class="text-sm text-gray-500 mt-4">Catatan: Untuk pelafalan Katakana, pastikan Anda memiliki file audio seperti 'a_katakana.mp3', 'i_katakana.mp3', dll. di dalam folder 'audio'.</p>
+    </section>
+
+    <section id="kanji" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Mengenal Huruf Kanji Dasar</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/uTwwYj58l_E" title="Belajar Kanji" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="text-gray-700 mb-4">Video ini memperkenalkan beberapa Kanji dasar yang perlu Anda ketahui. Kanji adalah karakter Tiongkok yang digunakan dalam penulisan bahasa Jepang.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+        <div class="p-4 bg-gray-50 rounded shadow">
+          <p class="text-3xl font-bold text-center mb-2">一</p>
+          <p class="text-lg text-center">(ichi) - Satu</p>
+        </div>
+        <div class="p-4 bg-gray-50 rounded shadow">
+          <p class="text-3xl font-bold text-center mb-2">二</p>
+          <p class="text-lg text-center">(ni) - Dua</p>
+        </div>
+        <div class="p-4 bg-gray-50 rounded shadow">
+          <p class="text-3xl font-bold text-center mb-2">三</p>
+          <p class="text-lg text-center">(san) - Tiga</p>
+        </div>
+        <div class="p-4 bg-gray-50 rounded shadow">
+          <p class="text-3xl font-bold text-center mb-2">人</p>
+          <p class="text-lg text-center">(hito) - Orang</p>
+        </div>
+        <div class="p-4 bg-gray-50 rounded shadow">
+          <p class="text-3xl font-bold text-center mb-2">山</p>
+          <p class="text-lg text-center">(yama) - Gunung</p>
+        </div>
+        <div class="p-4 bg-gray-50 rounded shadow">
+          <p class="text-3xl font-bold text-center mb-2">川</p>
+          <p class="text-lg text-center">(kawa) - Sungai</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kosakata" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Kosakata Dasar Bahasa Jepang</h2>
+      
+      <h3 class="text-2xl font-bold text-gray-800 mb-2">Kata Benda</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-4">
+        <li><span class="font-bold">Gakkou (学校):</span> Sekolah.</li>
+        <li><span class="font-bold">Daigaku (大学):</span> Universitas.</li>
+        <li><span class="font-bold">Sensei (先生):</span> Guru.</li>
+        <li><span class="font-bold">Gakusei (学生):</span> Murid/Siswa.</li>
+        <li><span class="font-bold">Ie (家):</span> Rumah.</li>
+        <li><span class="font-bold">Heya (部屋):</span> Kamar.</li>
+        <li><span class="font-bold">Otoko (男):</span> Laki-laki.</li>
+        <li><span class="font-bold">Onna (女):</span> Perempuan.</li>
+        <li><span class="font-bold">Kazoku (家族):</span> Keluarga.</li>
+        <li><span class="font-bold">Chichi (父):</span> Ayah.</li>
+        <li><span class="font-bold">Haha (母):</span> Ibu.</li>
+        <li><span class="font-bold">Okane (お金):</span> Uang.</li>
+        <li><span class="font-bold">Kasa (傘):</span> Payung.</li>
+        <li><span class="font-bold">Kaban (鞄):</span> Tas.</li>
+      </ul>
+      
+      <h3 class="text-2xl font-bold text-gray-800 mb-2">Kata Kerja</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-4">
+        <li><span class="font-bold">Tabemasu (食べます):</span> Makan.</li>
+        <li><span class="font-bold">Nomimasu (飲みます):</span> Minum.</li>
+        <li><span class="font-bold">Kimasu (来ます):</span> Datang.</li>
+        <li><span class="font-bold">Ikimasu (行きます):</span> Pergi.</li>
+        <li><span class="font-bold">Kaimasu (買います):</span> Beli.</li>
+        <li><span class="font-bold">Yomimasu (読みます):</span> Membaca.</li>
+        <li><span class="font-bold">Kakimasu (書きます):</span> Menulis.</li>
+        <li><span class="font-bold">Kikimasu (聞きます):</span> Mendengar.</li>
+        <li><span class="font-bold">Hanashimasu (話します):</span> Berbicara.</li>
+        <li><span class="font-bold">Benkyou shimasu (勉強します):</span> Belajar.</li>
+      </ul>
+      
+      <h3 class="text-2xl font-bold text-gray-800 mb-2">Kata Sifat</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-4">
+        <li><span class="font-bold">Takai (高い):</span> Mahal/Tinggi.</li>
+        <li><span class="font-bold">Yasui (安い):</span> Murah.</li>
+        <li><span class="font-bold">Oishii (美味しい):</span> Enak.</li>
+        <li><span class="font-bold">Atsui (暑い):</span> Panas.</li>
+        <li><span class="font-bold">Samui (寒い):</span> Dingin.</li>
+      </ul>
+      
+      <h3 class="text-2xl font-bold text-gray-800 mb-2">Ungkapan Umum</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-1 mb-4">
+        <li><span class="font-bold">Wakarimasen (わかりません):</span> Saya tidak mengerti.</li>
+        <li><span class="font-bold">Onegaishimasu (お願いします):</span> Mohon bantuannya/Tolong.</li>
+        <li><span class="font-bold">Douzo (どうぞ):</span> Silakan.</li>
+        <li><span class="font-bold">Omedetou (おめでとう):</span> Selamat.</li>
+        <li><span class="font-bold">Ii desu ne (いいですね):</span> Bagus, ya?</li>
+      </ul>
+      
+      <h3 class="text-2xl font-bold text-gray-800 mb-2">Salam</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-1">
+        <li><span class="font-bold">Konnichiwa (こんにちは):</span> Selamat siang/sore.</li>
+        <li><span class="font-bold">Ohayou gozaimasu (おはようございます):</span> Selamat pagi.</li>
+        <li><span class="font-bold">Konbanwa (こんばんは):</span> Selamat malam.</li>
+        <li><span class="font-bold">Sayonara (さよなら):</span> Selamat tinggal.</li>
+        <li><span class="font-bold">Arigatou (ありがとう):</span> Terima kasih.</li>
+        <li><span class="font-bold">Sumimasen (すみません):</span> Permisi/Maaf.</li>
+        <li><span class="font-bold">Hai (はい):</span> Ya.</li>
+        <li><span class="font-bold">Iie (いいえ):</span> Tidak.</li>
+      </ul>
+    </section>
+
+    <section id="tata-bahasa" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Pengantar Tata Bahasa Jepang Dasar</h2>
+      <p class="text-gray-700 mb-4">Memahami struktur kalimat dan partikel adalah kunci dalam tata bahasa Jepang.</p>
+      
+      <h3 class="text-2xl font-bold mb-2">Struktur Kalimat: S-O-P (Subjek-Objek-Predikat)</h3>
+      <p class="text-gray-700 mb-4">Berbeda dengan Bahasa Indonesia (S-P-O), Bahasa Jepang menggunakan struktur Subjek - Objek - Predikat.</p>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-2 mb-4">
+        <li><span class="font-bold">Contoh:</span> 私は ご飯 を 食べます (Watashi wa gohan o tabemasu) - Saya makan nasi.
+          <ul class="list-circle list-inside ml-4">
+            <li>私 (Watashi): Saya (Subjek)</li>
+            <li>ご飯 (Gohan): Nasi (Objek)</li>
+            <li>食べます (Tabemasu): Makan (Predikat)</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="text-2xl font-bold mb-2">Partikel Penting</h3>
+      <p class="text-gray-700 mb-4">Partikel adalah kata-kata kecil yang mengikuti kata benda, kata kerja, atau kata sifat untuk menunjukkan fungsi gramatikalnya.</p>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-2">
+        <li><span class="font-bold">は (wa):</span> Partikel topik. Menandai topik atau subjek kalimat. Diucapkan 'wa' meskipun ditulis 'ha'. <br>Contoh: 私は 学生です (Watashi wa gakusei desu) - Saya adalah seorang pelajar.</li>
+        <li><span class="font-bold">が (ga):</span> Partikel subjek. Menandai subjek kalimat, seringkali untuk informasi baru atau penekanan. <br>Contoh: 誰が来ましたか？ (Dare ga kimashita ka?) - Siapa yang datang?</li>
+        <li><span class="font-bold">を (o):</span> Partikel objek. Menandai objek langsung dari kata kerja transitif. Diucapkan 'o' meskipun ditulis 'wo'. <br>Contoh: 本を読みます (Hon o yomimasu) - Membaca buku.</li>
+        <li><span class="font-bold">に (ni):</span> Partikel tujuan/lokasi/waktu. Menunjukkan arah, tempat keberadaan, atau waktu. <br>Contoh: 日本に行きます (Nihon ni ikimasu) - Pergi ke Jepang.</li>
+        <li><span class="font-bold">へ (e):</span> Partikel arah. Mirip dengan 'ni' tetapi lebih menekankan arah pergerakan. Diucapkan 'e' meskipun ditulis 'he'. <br>Contoh: 学校へ行きます (Gakkou e ikimasu) - Pergi ke sekolah.</li>
+        <li><span class="font-bold">と (to):</span> Partikel 'dan' (untuk kata benda), atau 'dengan'. <br>Contoh: 犬と猫 (Inu to neko) - Anjing dan kucing.</li>
+        <li><span class="font-bold">の (no):</span> Partikel kepemilikan atau modifikasi kata benda. <br>Contoh: 私の本 (Watashi no hon) - Buku saya.</li>
+      </ul>
+    </section>
+
+    <section id="budaya" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Mengenal Budaya Jepang: Salam dan Etiket</h2>
+      <p class="text-gray-700 mb-4">Budaya Jepang kaya akan etiket dan tradisi. Memahami beberapa di antaranya akan sangat membantu Anda dalam berinteraksi.</p>
+      
+      <h3 class="text-2xl font-bold mb-2">Salam (挨拶 - Aisatsu)</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-2 mb-4">
+        <li><span class="font-bold">お辞儀 (O-jigi):</span> Membungkuk adalah bentuk salam dan tanda hormat yang paling umum. Kedalaman dan durasi membungkuk bervariasi tergantung pada tingkat formalitas, status lawan bicara, dan situasi.
+          <ul class="list-circle list-inside ml-4">
+            <li><span class="font-semibold">Eshaku (会釈):</span> Membungkuk ringan (sekitar 15 derajat) untuk salam kasual atau saat bertemu seseorang dengan status yang sama.</li>
+            <li><span class="font-semibold">Keirei (敬礼):</span> Membungkuk standar (sekitar 30 derajat) untuk salam formal, seperti kepada atasan atau pelanggan.</li>
+            <li><span class="font-semibold">Saikeirei (最敬礼):</span> Membungkuk paling dalam (sekitar 45-90 derajat) untuk menunjukkan rasa hormat tertinggi, permintaan maaf yang tulus, atau terima kasih yang mendalam.</li>
+          </ul>
+        </li>
+        <li>Saat bertemu seseorang, <span class="font-bold">こんにちは (Konnichiwa)</span> (Halo) sering diucapkan sambil sedikit membungkuk.</li>
+        <li>Saat berterima kasih, <span class="font-bold">ありがとうございます (Arigatou gozaimasu)</span> (Terima kasih banyak) diucapkan dengan membungkuk lebih dalam.</li>
+      </ul>
+
+      <h3 class="text-2xl font-bold mb-2">Etiket Makan</h3>
+      <ul class="list-disc list-inside text-gray-700 text-lg space-y-2">
+        <li><span class="font-bold">いただきます (Itadakimasu):</span> Diucapkan sebelum makan untuk menyatakan rasa syukur atas makanan yang akan disantap.</li>
+        <li><span class="font-bold">ごちそうさまでした (Gochisousama deshita):</span> Diucapkan setelah makan untuk menyatakan terima kasih atas hidangannya.</li>
+        <li>Tidak menusuk makanan dengan sumpit atau menancapkan sumpit tegak lurus di nasi.</li>
+        <li>Menyeruput sup atau mie dengan suara keras (slurping) umumnya dianggap sopan dan menunjukkan kenikmatan.</li>
+      </ul>
+      <p class="text-gray-700 mt-4">Memahami dan menggunakan etiket yang tepat adalah langkah penting dalam berinteraksi dengan orang Jepang dan menghargai budaya mereka.</p>
+    </section>
+
+    <section id="kuis" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Kuis Pengetahuan Bahasa Jepang Dasar</h2>
+      <p class="text-gray-700 mb-6">Uji pengetahuan Anda tentang bahasa Jepang dengan menjawab pertanyaan di bawah ini!</p>
+
+      <div class="mb-6 border-b pb-4">
+        <p class="font-bold text-xl mb-2">Pertanyaan 1:</p>
+        <p class="mb-3 text-lg">Apa arti dari "おはようございます"?</p>
+        <div class="quiz-options flex flex-wrap gap-2">
+          <button onclick="checkAnswer(this, false)">Halo</button>
+          <button onclick="checkAnswer(this, true)">Selamat pagi (formal)</button>
+          <button onclick="checkAnswer(this, false)">Selamat malam</button>
+        </div>
+      </div>
+
+      <div class="mb-6 border-b pb-4">
+        <p class="font-bold text-xl mb-2">Pertanyaan 2:</p>
+        <p class="mb-3 text-lg">Bagaimana cara mengucapkan "terima kasih" dalam bahasa Jepang (kasual)?</p>
+        <div class="quiz-options flex flex-wrap gap-2">
+          <button onclick="checkAnswer(this, true)">ありがとう (Arigatou)</button>
+          <button onclick="checkAnswer(this, false)">すみません (Sumimasen)</button>
+          <button onclick="checkAnswer(this, false)">さようなら (Sayounara)</button>
+        </div>
+      </div>
+
+      <div class="mb-6 border-b pb-4">
+        <p class="font-bold text-xl mb-2">Pertanyaan 3:</p>
+        <p class="mb-3 text-lg">Karakter Hiragana "さ" dibaca sebagai apa?</p>
+        <div class="quiz-options flex flex-wrap gap-2">
+          <button onclick="checkAnswer(this, false)">ka</button>
+          <button onclick="checkAnswer(this, true)">sa</button>
+          <button onclick="checkAnswer(this, false)">ta</button>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <p class="font-bold text-xl mb-2">Pertanyaan 4:</p>
+        <p class="mb-3 text-lg">Apa arti dari Kanji "人"?</p>
+        <div class="quiz-options flex flex-wrap gap-2">
+          <button onclick="checkAnswer(this, false)">Gunung</button>
+          <button onclick="checkAnswer(this, true)">Orang</button>
+          <button onclick="checkAnswer(this, false)">Satu</button>
+        </div>
+      </div>
+
+      <button onclick="resetQuiz()" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-200 text-lg">Reset Kuis</button>
+    </section>
+
+    <section id="kesimpulan" class="content-section hidden">
+      <h2 class="text-3xl font-bold text-sakura-dark mb-4">Kesimpulan Pembelajaran</h2>
+      <p class="text-gray-700 mb-4 text-lg">Selamat! Anda telah mempelajari dasar-dasar bahasa Jepang, termasuk huruf **Hiragana**, **Katakana**, **Kanji dasar**, **kosakata penting**, **pengantar tata bahasa**, dan sedikit tentang **budaya Jepang**.</p>
+      <p class="text-gray-700 mb-6 text-lg">Bahasa Jepang adalah perjalanan yang menarik. Teruslah berlatih, jangan ragu untuk menjelajahi sumber belajar lainnya, dan nikmati setiap prosesnya!</p>
+      <div class="mt-4 space-x-2">
+        <button onclick="downloadContent('doc')" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-200 text-lg">Unduh Materi (DOC)</button>
+        <button onclick="downloadContent('pdf')" class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition duration-200 text-lg">Unduh Materi (PDF)</button>
+        <button onclick="downloadContent('ppt')" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition duration-200 text-lg">Unduh Materi (PPT)</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="bg-sakura-light text-sakura-dark text-center p-4 mt-8 shadow-inner">
+    <p>&copy; 2023 Belajar Bahasa Jepang Tema Sakura. Dibuat dengan semangat Bunga Sakura.</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      document.querySelector(`a[href="#${id}"]`).classList.add('active');
+      
+      window.location.hash = id;
+    }
+
+    function playSound(char) {
+      // Pastikan Anda memiliki folder 'audio' di direktori yang sama dengan file HTML ini
+      // Dan di dalamnya terdapat file audio seperti 'a.mp3', 'i.mp3', 'ka.mp3', 'a_katakana.mp3', dll.
+      let audio = new Audio(`audio/${char}.mp3`); 
+      audio.play().catch(e => console.error("Error playing audio:", e));
+    }
+
+    function checkAnswer(button, isCorrect) {
+      const parentDiv = button.parentNode;
+      const buttons = parentDiv.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.disabled = true; // Disable all buttons in this question
+        if (isCorrect && btn === button) {
+          btn.classList.add("correct");
+        } else if (!isCorrect && btn === button) {
+          btn.classList.add("incorrect");
+        }
+      });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('.quiz-options button').forEach(button => {
+        button.classList.remove('correct', 'incorrect');
+        button.disabled = false;
+      });
+    }
+
+    async function downloadContent(type) {
+      const textContent = `
+Media Pembelajaran Bahasa Jepang - Tema Bunga Sakura
+
+Beranda:
+Selamat datang di pembelajaran bahasa Jepang dengan tema bunga sakura!
+
+Hiragana:
+Pelajari dasar-dasar Hiragana melalui video: https://www.youtube.com/embed/icK6kVTegDA
+Beberapa karakter Hiragana:
+あ (a), い (i), う (u), え (e), お (o)
+か (ka), き (ki), く (ku), け (ke), こ (ko)
+さ (sa), し (shi), す (su), せ (se), そ (so)
+た (ta), ち (chi), つ (tsu), て (te), と (to)
+
+Katakana:
+Pelajari huruf Katakana melalui video: https://www.youtube.com/embed/5lC9rhjrHxU
+Beberapa karakter Katakana:
+ア (a), イ (i), ウ (u), エ (e), オ (o)
+カ (ka), キ (ki), ク (ku), ケ (ke), コ (ko)
+
+Kanji Dasar:
+Pengenalan Kanji dasar melalui video: https://www.youtube.com/embed/uTwwYj58l_E
+- 一 (ichi) - Satu
+- 二 (ni) - Dua
+- 三 (san) - Tiga
+- 人 (hito) - Orang
+- 山 (yama) - Gunung
+- 川 (kawa) - Sungai
+
+Kosakata Dasar:
+Kata Benda:
+- Gakkou (学校): Sekolah.
+- Daigaku (大学): Universitas.
+- Sensei (先生): Guru.
+- Gakusei (学生): Murid/Siswa.
+- Ie (家): Rumah.
+- Heya (部屋): Kamar.
+- Otoko (男): Laki-laki.
+- Onna (女): Perempuan.
+- Kazoku (家族): Keluarga.
+- Chichi (父): Ayah.
+- Haha (母): Ibu.
+- Okane (お金): Uang.
+- Kasa (傘): Payung.
+- Kaban (鞄): Tas.
+
+Kata Kerja:
+- Tabemasu (食べます): Makan.
+- Nomimasu (飲みます): Minum.
+- Kimasu (来ます): Datang.
+- Ikimasu (行きます): Pergi.
+- Kaimasu (買います): Beli.
+- Yomimasu (読みます): Membaca.
+- Kakimasu (書きます): Menulis.
+- Kikimasu (聞きます): Mendengar.
+- Hanashimasu (話します): Berbicara.
+- Benkyou shimasu (勉強します): Belajar.
+
+Kata Sifat:
+- Takai (高い): Mahal/Tinggi.
+- Yasui (安い): Murah.
+- Oishii (美味しい): Enak.
+- Atsui (暑い): Panas.
+- Samui (寒い): Dingin.
+
+Ungkapan Umum:
+- Wakarimasen (わかりません): Saya tidak mengerti.
+- Onegaishimasu (お願いします): Mohon bantuannya/Tolong.
+- Douzo (どうぞ): Silakan.
+- Omedetou (おめでとう): Selamat.
+- Ii desu ne (いいですね): Bagus, ya?
+
+Salam:
+- Konnichiwa (こんにちは): Selamat siang/sore.
+- Ohayou gozaimasu (おはようございます): Selamat pagi.
+- Konbanwa (こんばんは): Selamat malam.
+- Sayonara (さよなら): Selamat tinggal.
+- Arigatou (ありがとう): Terima kasih.
+- Sumimasen (すみません): Permisi/Maaf.
+- Hai (はい): Ya.
+- Iie (いいえ): Tidak.
+
+Pengantar Tata Bahasa Jepang Dasar:
+Struktur kalimat dasar: Subjek-Objek-Predikat (S-O-P)
+Contoh: 私は ご飯 を 食べます (Watashi wa gohan o tabemasu) - Saya makan nasi.
+Partikel dasar: は (wa), が (ga), を (o), に (ni), へ (e), と (to), の (no)
+
+Budaya Jepang: Salam dan Etiket
+- お辞儀 (O-jigi): Membungkuk sebagai tanda hormat (Eshaku, Keirei, Saikeirei).
+- Salam Umum: こんにちは (Konnichiwa), ありがとうございます (Arigatou gozaimasu).
+- Etiket Makan: いただきます (Itadakimasu) sebelum makan, ごちそうさまでした (Gochisousama deshita) setelah makan.
+
+Kuis:
+Pertanyaan 1: Apa arti dari "おはようございます"?
+Jawaban: Selamat pagi (formal)
+
+Pertanyaan 2: Bagaimana cara mengucapkan "terima kasih" dalam bahasa Jepang (kasual)?
+Jawaban: ありがとう (Arigatou)
+
+Pertanyaan 3: Karakter Hiragana "さ" dibaca sebagai apa?
+Jawaban: sa
+
+Pertanyaan 4: Apa arti dari Kanji "人"?
+Jawaban: Orang
+
+Kesimpulan:
+Selamat! Anda telah mempelajari dasar-dasar bahasa Jepang...
+      `;
+
+      if (type === "pdf") {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFontSize(12);
+        const margin = 10;
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const lineHeight = 7;
+        let y = margin;
+
+        const lines = textContent.split('\n');
+        lines.forEach(line => {
+          const splitText = doc.splitTextToSize(line, pageWidth - 2 * margin);
+          if (y + splitText.length * lineHeight > doc.internal.pageSize.getHeight() - margin) {
+            doc.addPage();
+            y = margin;
+          }
+          doc.text(splitText, margin, y);
+          y += splitText.length * lineHeight;
+        });
+        doc.save("belajar_bahasa_jepang_sakura.pdf");
+      } else if (type === "doc") {
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel } = docx;
+        const doc = new Document({
+          sections: [{
+            properties: {},
+            children: [
+              new Paragraph({
+                children: [new TextRun({ text: "Media Pembelajaran Bahasa Jepang - Tema Bunga Sakura", bold: true, size: 40, color: "E4728B" })],
+                alignment: docx.AlignmentType.CENTER,
+                spacing: { after: 200 }
+              }),
+              new Paragraph({
+                children: [new TextRun({ text: textContent.trim(), size: 24 })],
+                spacing: { line: 300 }
+              }),
+            ],
+          }],
+        });
+        const blob = await Packer.toBlob(doc);
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "belajar_bahasa_jepang_sakura.docx";
+        link.click();
+      } else if (type === "ppt") {
+        let pptx = new PptxGenJS();
+        
+        let slide1 = pptx.addSlide();
+        slide1.addText("🌸 Belajar Bahasa Jepang Bersama Sakura 🌸", { x:0.5, y:2, fontSize:36, bold:true, color:"e4728b", align:"center" });
+        slide1.addText("Media Pembelajaran Interaktif", { x:0.5, y:3, fontSize:20, color:"333333", align:"center" });
+
+        const sections = textContent.split('\n\n');
+        sections.forEach(section => {
+          if (section.trim() === '') return;
+          let slide = pptx.addSlide();
+          const lines = section.split('\n');
+          const title = lines[0].trim();
+          const content = lines.slice(1).join('\n').trim();
+
+          if (title) {
+            slide.addText(title, { x:0.5, y:0.5, fontSize:24, bold:true, color:"e4728b" });
+          }
+          if (content) {
+            slide.addText(content, { x:0.5, y:1.5, fontSize:12, color:"333333", w:'90%', h:'80%', align:'left' });
+          }
+        });
+        
+        pptx.writeFile({ fileName: "belajar_bahasa_jepang_sakura.pptx" });
+      }
+    }
+
+    // Show the cover section by default or based on URL hash
+    window.onload = function() {
+      if (window.location.hash) {
+        showSection(window.location.hash.substring(1));
+      } else {
+        showSection('cover');
+      }
+    };
+  </script>
+</body>
+</html>
